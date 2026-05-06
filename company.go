@@ -102,6 +102,13 @@ func (c *Company) CreateWallet(name, password, webHook string) (*Result, error) 
 	if err != nil {
 		return nil, err
 	}
+	if ret.Code != 0 {
+		return ret, nil
+	}
+
+	if ret.Data == nil || ret.Data["encryptedAppSecret"] == nil {
+		return ret, errors.New("encryptedAppSecret is missing in response")
+	}
 
 	appSecret, err := aesDecryptStr(ret.Data["encryptedAppSecret"].(string), mkey[:], aesIV)
 	if err != nil {
@@ -127,14 +134,22 @@ func (c *Company) GetWalletKeys(walletID string) (*Result, error) {
 	if err != nil {
 		return nil, err
 	}
+	if ret.Code != 0 {
+		return ret, nil
+	}
 
-	for _, key := range ret.Data["keys"].([]interface{}) {
-		keymap := key.(map[string]interface{})
-		appSecret, err := aesDecryptStr(keymap["encryptedAppSecret"].(string), mkey[:], aesIV)
-		if err != nil {
-			return ret, err
+	if ret.Data != nil && ret.Data["keys"] != nil {
+		for _, key := range ret.Data["keys"].([]interface{}) {
+			keymap := key.(map[string]interface{})
+			if keymap["encryptedAppSecret"] == nil {
+				continue
+			}
+			appSecret, err := aesDecryptStr(keymap["encryptedAppSecret"].(string), mkey[:], aesIV)
+			if err != nil {
+				return ret, err
+			}
+			keymap["appSecret"] = appSecret
 		}
-		keymap["appSecret"] = appSecret
 	}
 	return ret, nil
 }

@@ -11,6 +11,7 @@ import (
 )
 
 func TestCreateAddress(t *testing.T) {
+	networkType := "ETH"
 	coin := "ETH"
 	response := map[string]interface{}{}
 
@@ -26,7 +27,7 @@ func TestCreateAddress(t *testing.T) {
 	}
 	ts := httptest.NewServer(http.HandlerFunc(queryHandler))
 	app := NewAppWithAddr(ts.URL, TestAppKey, TestAppSecret)
-	_, err := app.CreateAddress(coin)
+	_, err := app.CreateAddress(networkType, coin)
 	if err != nil {
 		t.Fatal(err)
 	}

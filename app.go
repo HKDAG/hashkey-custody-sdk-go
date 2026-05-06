@@ -19,17 +19,20 @@ func NewAppWithAddr(addr, appKey, appSecret string) *App {
 }
 
 // CreateAddress request new address.
-func (a *App) CreateAddress(coinType string) (*Result, error) {
-	return a.CreateAddressWithMode(coinType, "")
+func (a *App) CreateAddress(networkType, coinName string) (*Result, error) {
+	return a.CreateAddressWithMode(networkType, coinName, "")
 }
 
 // CreateAddressWithMode request new address for the coin with specified memo.
-func (a *App) CreateAddressWithMode(coinType, mode string) (*Result, error) {
-	if len(coinType) == 0 {
-		return nil, errors.New("coinType is empty")
+func (a *App) CreateAddressWithMode(networkType, coinName, mode string) (*Result, error) {
+	if len(networkType) == 0 {
+		return nil, errors.New("networkType is empty")
+	}
+	if len(coinName) == 0 {
+		return nil, errors.New("coinName is empty")
 	}
 
-	return a.session.post("/api/v1/address/"+coinType+"/new", map[string]interface{}{
+	return a.session.post("/api/v1/address/"+networkType+"/"+coinName+"/new", map[string]interface{}{
 		"mode": mode,
 	})
 }
@@ -57,12 +60,15 @@ func (a *App) CheckAddress(coinType, address string) (*Result, error) {
 }
 
 // GetAddress request an address, create if not exist.
-func (a *App) GetAddress(coinType string) (*Result, error) {
-	if len(coinType) == 0 {
-		return nil, errors.New("coinType or address is empty")
+func (a *App) GetAddress(networkType, coinName string) (*Result, error) {
+	if len(networkType) == 0 {
+		return nil, errors.New("networkType is empty")
+	}
+	if len(coinName) == 0 {
+		return nil, errors.New("coinName is empty")
 	}
 
-	return a.session.get("/api/v1/address/" + coinType)
+	return a.session.get("/api/v1/address/" + networkType + "/" + coinName)
 }
 
 // GetAllAssets fetch all available assets in the wallet.
@@ -120,7 +126,7 @@ func (a *App) GetOrder(id string) (*Result, error) {
 
 // UpdateOrder update order's note.
 func (a *App) UpdateOrder(id string, note string) (*Result, error) {
-	return a.session.put("/api/v1/app/order/" + id, map[string]interface{}{
+	return a.session.put("/api/v1/app/order/"+id, map[string]interface{}{
 		"note": note,
 	})
 }
@@ -151,8 +157,8 @@ func (a *App) Transfer(to, coinType, value string) (*Result, error) {
 	}
 
 	return a.session.post("/api/v1/app/"+coinType+"/transfer", map[string]interface{}{
-		"to":    to,
-		"value": value,
+		"to":      to,
+		"value":   value,
 		"note":    "",
 		"message": "",
 	})

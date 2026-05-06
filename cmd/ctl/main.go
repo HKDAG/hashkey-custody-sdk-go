@@ -20,15 +20,15 @@ func runCommand(arguments docopt.Opts) (*sdk.Result, error) {
 
 	switch action {
 	case "CreateAddress":
-		if len(params) != 1 {
-			return nil, errors.New("invalid params")
-		}
-		return getApp(addr, key, secret).CreateAddress(params[0])
-	case "CreateAddressWithMode":
 		if len(params) != 2 {
 			return nil, errors.New("invalid params")
 		}
-		return getApp(addr, key, secret).CreateAddressWithMode(params[0], params[1])
+		return getApp(addr, key, secret).CreateAddress(params[0], params[1])
+	case "CreateAddressWithMode":
+		if len(params) != 3 {
+			return nil, errors.New("invalid params")
+		}
+		return getApp(addr, key, secret).CreateAddressWithMode(params[0], params[1], params[2])
 	case "VerifyAddress":
 		if len(params) != 2 {
 			return nil, errors.New("invalid params")
@@ -40,10 +40,10 @@ func runCommand(arguments docopt.Opts) (*sdk.Result, error) {
 		}
 		return getApp(addr, key, secret).CheckAddress(params[0], params[1])
 	case "GetAddress":
-		if len(params) != 1 {
+		if len(params) != 2 {
 			return nil, errors.New("invalid params")
 		}
-		return getApp(addr, key, secret).GetAddress(params[0])
+		return getApp(addr, key, secret).GetAddress(params[0], params[1])
 	case "GetAllAssets":
 		return getApp(addr, key, secret).GetAllAssets()
 	case "GetAssets":
@@ -345,7 +345,7 @@ func runCommand(arguments docopt.Opts) (*sdk.Result, error) {
 			return nil, errors.New("invalid params")
 		}
 
-		return getKYC(addr, key, secret).ApplicationCreate(params[0], params[1], "demo")
+		return getKYC(addr, key, secret).ApplicationCreate(params[0], params[1], "demo", 0)
 	case "KYCApplicationUpdate":
 		if len(params) != 3 {
 			return nil, errors.New("invalid params")
