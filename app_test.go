@@ -111,12 +111,17 @@ func TestGetOrder(t *testing.T) {
 
 func TestWithdraw(t *testing.T) {
 	id := strconv.FormatInt(time.Now().UnixNano(), 10)
-	coin := "ETH"
+	networkType := "ETH"
+	coinName := "ETH"
 	to := "0x7C3A4d3ff2b92CFDD2eD1a105d5bAc8fAF4008aE"
 	value := "0.01"
 	response := map[string]interface{}{}
 
 	queryHandler := func(w http.ResponseWriter, r *http.Request) {
+		if !strings.Contains(r.URL.Path, "withdraw") {
+			t.Errorf("request url = %s; want contain withdraw", r.URL.Path)
+		}
+
 		_, err := writeSuccessResponse(w, response)
 		if err != nil {
 			t.Fatal(err)
@@ -124,7 +129,7 @@ func TestWithdraw(t *testing.T) {
 	}
 	ts := httptest.NewServer(http.HandlerFunc(queryHandler))
 	app := NewAppWithAddr(ts.URL, TestAppKey, TestAppSecret)
-	_, err := app.Withdraw(id, coin, to, value)
+	_, err := app.Withdraw(id, networkType, coinName, to, value)
 	if err != nil {
 		t.Fatal(err)
 	}

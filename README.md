@@ -6,10 +6,10 @@ func main() {
 	// specified server addr
 	// app := sdk.NewAppWithAddr("http://127.0.0.1:8092", "appkey", "appsecret")
 
-	result, _ := app.CreateAddress("ETH")
+	result, _ := app.CreateAddress("ETH", "ETH")
 	printResult(result)
 	
-	result, _ = app.CreateAddressWithMode("ETH", "auto")
+	result, _ = app.CreateAddressWithMode("ETH", "ETH", "auto")
 	printResult(result)
 
 	result, _ = app.VerifyAddress("ETH", "0x9bf65CDF5729b9588F6bAEBb2Aa2926472D4a035")
@@ -24,7 +24,7 @@ func main() {
 	result, _ = app.GetOrder("rNXBQGJlw09apVyg4nDo")
 	printResult(result)
 
-	result, _ = app.Withdraw("1569225735", "ETH", "0xF0706B7Cab38EA42538f4D8C279B6F57ad1d4072", "0.05")
+	result, _ = app.Withdraw("1569225735", "ETH", "ETH", "0xF0706B7Cab38EA42538f4D8C279B6F57ad1d4072", "0.05")
 	printResult(result)
 
 	result, _ = app.GetValidators("IRIS2")
@@ -73,7 +73,7 @@ Usage:
 e.g.
 ```bash
 # create address
-$ go run cmd/ctl/main.go "appkey" "appsecret" "CreateAddress" "ETH"
+$ go run cmd/ctl/main.go "appkey" "appsecret" "CreateAddress" "ETH" "ETH"
 # verify address
 $ go run cmd/ctl/main.go "appkey" "appsecret" "VerifyAddress" "ETH" "0x9bf65CDF5729b9588F6bAEBb2Aa2926472D4a035"
 # get assets
@@ -83,7 +83,7 @@ $ go run cmd/ctl/main.go "appkey" "appsecret" "GetBalance" "ETH"
 # get order
 $ go run cmd/ctl/main.go "appkey" "appsecret" "GetOrder" "rNXBQGJlw09apVyg4nDo"
 # withdraw
-$ go run cmd/ctl/main.go "appkey" "appsecret" "Withdraw" "$(date +%s)" "ETH" "0xF0706B7Cab38EA42538f4D8C279B6F57ad1d4072" "0.05"
+$ go run cmd/ctl/main.go "appkey" "appsecret" "Withdraw" "$(date +%s)" "ETH" "ETH" "0xF0706B7Cab38EA42538f4D8C279B6F57ad1d4072" "0.05"
 # get validator
 $ go run cmd/ctl/main.go "appkey" "appsecret" "GetValidators" "IRIS2"
 # delegate

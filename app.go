@@ -132,17 +132,17 @@ func (a *App) UpdateOrder(id string, note string) (*Result, error) {
 }
 
 // Withdraw request withdrawal.
-func (a *App) Withdraw(id, coinType, to, value string) (*Result, error) {
-	return a.WithdrawWithMemo(id, coinType, to, value, "")
+func (a *App) Withdraw(id, networkType, coinName, to, value string) (*Result, error) {
+	return a.WithdrawWithMemo(id, networkType, coinName, to, value, "")
 }
 
 // WithdrawWithMemo request withdrawal for the coin with specified memo.
-func (a *App) WithdrawWithMemo(id, coinType, to, value, memo string) (*Result, error) {
-	if len(coinType) == 0 || len(id) == 0 || len(to) == 0 || len(value) == 0 {
-		return nil, errors.New("id or coinType or to or value is empty")
+func (a *App) WithdrawWithMemo(id, networkType, coinName, to, value, memo string) (*Result, error) {
+	if len(networkType) == 0 || len(coinName) == 0 || len(id) == 0 || len(to) == 0 || len(value) == 0 {
+		return nil, errors.New("id or networkType or coinName or to or value is empty")
 	}
 
-	return a.session.post("/api/v1/app/"+coinType+"/withdraw", map[string]interface{}{
+	return a.session.post("/api/v1/app/"+networkType+"/"+coinName+"/withdraw", map[string]interface{}{
 		"to":    to,
 		"value": value,
 		"memo":  memo,

@@ -88,15 +88,15 @@ func runCommand(arguments docopt.Opts) (*sdk.Result, error) {
 		}
 		return getApp(addr, key, secret).UpdateOrder(params[0], params[1])
 	case "Withdraw":
-		if len(params) != 4 {
-			return nil, errors.New("invalid params")
-		}
-		return getApp(addr, key, secret).Withdraw(params[0], params[1], params[2], params[3])
-	case "WithdrawWithMemo":
 		if len(params) != 5 {
 			return nil, errors.New("invalid params")
 		}
-		return getApp(addr, key, secret).WithdrawWithMemo(params[0], params[1], params[2], params[3], params[4])
+		return getApp(addr, key, secret).Withdraw(params[0], params[1], params[2], params[3], params[4])
+	case "WithdrawWithMemo":
+		if len(params) != 6 {
+			return nil, errors.New("invalid params")
+		}
+		return getApp(addr, key, secret).WithdrawWithMemo(params[0], params[1], params[2], params[3], params[4], params[5])
 	case "Transfer":
 		if len(params) != 3 {
 			return nil, errors.New("invalid params")
