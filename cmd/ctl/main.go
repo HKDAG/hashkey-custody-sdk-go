@@ -98,10 +98,10 @@ func runCommand(arguments docopt.Opts) (*sdk.Result, error) {
 		}
 		return getApp(addr, key, secret).WithdrawWithMemo(params[0], params[1], params[2], params[3], params[4], params[5])
 	case "Transfer":
-		if len(params) != 3 {
+		if len(params) != 4 {
 			return nil, errors.New("invalid params")
 		}
-		return getApp(addr, key, secret).Transfer(params[0], params[1], params[2])
+		return getApp(addr, key, secret).Transfer(params[0], params[1], params[2], params[3])
 	case "Delegate":
 		if len(params) != 3 {
 			return nil, errors.New("invalid params")

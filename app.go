@@ -151,12 +151,13 @@ func (a *App) WithdrawWithMemo(id, networkType, coinName, to, value, memo string
 }
 
 // Transfer transfer the funding to the specified wallet.
-func (a *App) Transfer(to, coinType, value string) (*Result, error) {
-	if len(coinType) == 0 || len(to) == 0 || len(value) == 0 {
-		return nil, errors.New("coinType or to or value is empty")
+func (a *App) Transfer(id, to, coinType, value string) (*Result, error) {
+	if len(id) == 0 || len(coinType) == 0 || len(to) == 0 || len(value) == 0 {
+		return nil, errors.New("id or coinType or to or value is empty")
 	}
 
 	return a.session.post("/api/v1/app/"+coinType+"/transfer", map[string]interface{}{
+		"id":      id,
 		"to":      to,
 		"value":   value,
 		"note":    "",
