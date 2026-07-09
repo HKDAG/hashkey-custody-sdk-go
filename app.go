@@ -320,6 +320,43 @@ func (a *App) OTCTerminatePriceByCustomID(customID string) (*Result, error) {
 	return a.session.get("/api/v1/otc/price/custom/" + customID + "/terminate")
 }
 
+// WhitelistVerify verifies whether a deposit address belongs to the whitelist and gets deposit info.
+func (a *App) WhitelistVerify(coin, chainType, address, depositAmount string, opts map[string]interface{}) (*Result, error) {
+	if len(coin) == 0 || len(chainType) == 0 || len(address) == 0 || len(depositAmount) == 0 {
+		return nil, errors.New("coin, chainType, address or depositAmount is empty")
+	}
+
+	params := map[string]interface{}{
+		"coin":          coin,
+		"chainType":     chainType,
+		"address":       address,
+		"depositAmount": depositAmount,
+	}
+	for k, v := range opts {
+		params[k] = v
+	}
+	return a.session.getWithParams("/api/v1/whitelist/verify", params)
+}
+
+// WhitelistWalletSigning submits wallet signing result to verify address ownership and add the address to the whitelist.
+func (a *App) WhitelistWalletSigning(coin, chainType, signAddress, signPhrase, signResult string, opts map[string]interface{}) (*Result, error) {
+	if len(coin) == 0 || len(chainType) == 0 || len(signAddress) == 0 || len(signPhrase) == 0 || len(signResult) == 0 {
+		return nil, errors.New("coin, chainType, signAddress, signPhrase or signResult is empty")
+	}
+
+	params := map[string]interface{}{
+		"coin":        coin,
+		"chainType":   chainType,
+		"signAddress": signAddress,
+		"signPhrase":  signPhrase,
+		"signResult":  signResult,
+	}
+	for k, v := range opts {
+		params[k] = v
+	}
+	return a.session.post("/api/v1/whitelist/walletSigning", params)
+}
+
 // SystemGetTime get the system timestamp.
 func (a *App) SystemGetTime() (*Result, error) {
 	return a.session.get("/api/v1/system/time")
